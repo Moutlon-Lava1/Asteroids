@@ -1,7 +1,8 @@
 import pygame
+import sys
 from asteroidfield import AsteroidField
 from constants import *
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 
@@ -37,6 +38,12 @@ def main():
         screen.fill("black")
 
         updatable.update(dt)
+
+        for obj in asteroids:
+            if Asteroid.collides_with(obj, player_1):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
 
         for item in drawable:
             item.draw(screen)

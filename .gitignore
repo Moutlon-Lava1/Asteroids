@@ -11,3 +11,4 @@ wheels/
 
 # Log File
 game_state.jsonl
+game_events.jsonl
